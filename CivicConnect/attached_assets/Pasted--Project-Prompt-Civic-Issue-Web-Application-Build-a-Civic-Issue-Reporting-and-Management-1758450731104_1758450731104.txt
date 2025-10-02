@@ -1,0 +1,99 @@
+
+
+## Project Prompt: Civic Sphere Web Application
+
+Build a **Civic Sphere Reporting and Management Web Application (Civic Sphere)** with three major user roles: **Citizen, Staff, and Admin**. The application enables citizens to report civic issues (like potholes, garbage, broken streetlights) with multimedia evidence, allows staff to resolve and update issue status, and gives admins control over users, assignments, and performance analytics.
+
+***
+### the website should be build with html, pain css, js, react, nodejs, express, mongodb
+### Core Requirements
+
+- **Landing Page**
+  - Application name: *Civic Sphere*  
+  - Sections: *About*, *Features*, *Login/Registration* (for Citizen, Staff, Admin)  
+  - Toggles: *Dark Mode*, *Language Selection* (English, Hindi, Telugu)  
+
+### Authentication & Roles
+- **Citizen**
+  - Register: Name, Email/Phone, Password, Confirm Password  
+  - Login with credentials OR Guest mode (limited browsing without posting)  
+  - Dashboard with header, footer, and interactive feed  
+
+- **Staff**
+  - Registration only by Admin  
+  - Login with staff email/password  
+  - Dashboard: Issue feed filtered by location & category, “Mark as Solved” workflow, analytics (pie charts of resolved vs pending issues)  
+
+- **Admin**
+  - Predefined credentials in DB  
+  - Full access: Add staff, assign tasks, analyze staff performance and complaints, monitor issue resolution  
+
+***
+
+### Citizen Dashboard (App-like UI)
+
+- **Header (fixed):** App name, dark-mode toggle, language toggle  
+- **Footer (fixed):** Icons (Home, Upload, Leaderboard, Profile)  
+- **Feed (home):** Instagram-style post layout with media, location, description, comments, likes, category filter (AI + manual), and issue voting  
+- **Upload Page:**  
+  - Inputs: Name, Image Upload, Location (manual/autodetect GPS), Description (manual/mic input with speech-to-text), Category (manual/AI-driven)  
+  - Submit complaint  
+- **Leaderboard Page:**  
+  - Stats on: Solved problems, Top Departments, Citizen Satisfaction %  
+  - Top 10 citizens (posts count, badges)  
+- **Profile Page:**  
+  - User icon, Name, Number of posts, Likes, Followers  
+  - User-specific feed (like Instagram profile)  
+  - Edit profile option, Logout  
+
+***
+
+### Staff Dashboard
+
+- Header (same as citizen)  
+- Issue list: Filter by location and category  
+- Action: "Solved ✓" → Sends **push notification** to citizen  
+- Complaint disappears only after citizen confirms completion  
+- Staff analytics: Pie charts & issue metrics  
+
+***
+
+### Admin Dashboard
+
+- Admin Login (credentials from DB)  
+- Functions:
+  - Add staff to DB  
+  - Assign staff to issues  
+  - Analyze staff performance and citizen complaints  
+  - Full system oversight with real-time stats  
+
+***
+
+### Advanced Features (Beyond Swachhata-MoHUA)
+
+1. **Duplicate Issue Detection & Merging** → Auto-identify multiple complaints of the same issue & merge  
+2. **Gamification & Badges** → Rewards for top reporters/consistent users  
+3. **AI-based Image Recognition** → Classify issue type from uploaded image automatically  
+4. **Offline Reporting Mode** → Store unsent complaints locally & sync later  
+5. **Multilingual Support (EN, HI, TE)** → App-wide UX  
+6. **Dark Mode** → App-wide toggle  
+7. **Instagram-style Feed** → Media-heavy, interactive UI  
+8. **Leaderboard & Analytics** → Admin + citizen motivation system  
+9. **Crowdsourced Voting** → Citizens prioritize issues with upvotes  
+10. **Voice Input + Media Upload**  
+11. **Department Dashboards with Maps** → Geospatial analysis for performance tracking  
+12. **Escalation Rules** → Overdue complaints auto-escalated  
+13. **Advanced Notifications** → Push + email + in-app alerts  
+
+***
+
+## Project Setup & Running (from Scratch)
+
+### 1. Tech Stack
+- **Frontend:** React.js (multilingual + dark mode)  
+- **Backend:** Node.js with Express   
+- **Database:** MongoDB (NoSQL for media-rich complaint feed)  
+- **AI Models:** pre-trained CNN for image classification  
+- **Authentication:** JWT + bcrypt  
+- **Push Notifications:** Firebase Cloud Messaging (FCM)  
+- **Offline Mode:** Service Workers + IndexedDB  
